@@ -84,4 +84,4 @@ Siap. Mulai sekarang:
 - Harga, insurans dan roadtax ikut pricelist Proton, Proton e.MAS 2026 dan Perodua (26 Nov 2026).
 - Harga OTR termasuk insurans = OTR tanpa insurans + anggaran insurans. Rebat tidak ditolak dalam kalkulator.
 - Roadtax EV ikut pricelist e.MAS: e.MAS 5 Prime RM30, e.MAS 5 Premium RM60, e.MAS 7 RM180, e.MAS 7 PHEV RM120.
-- Proton S70 1.5T RS: Coming Soon / Open for Booking. Perodua QV-E disembunyikan (tiada harga).
+- Proton S70 1.5T RS: Premium RS RM80,800 + insurans RM2,620; Sportline RS RM84,800 + insurans RM2,730; roadtax RM90. Perodua QV-E disembunyikan (tiada harga).
