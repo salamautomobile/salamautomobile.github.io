@@ -96,6 +96,9 @@ window.SALAM_DEFAULT_CONFIG = {
         {
           "id": "s70",
           "name": "S70 1.5TD",
+          "label": "End of Production",
+          "labelNoteMs": "Model ini akan tamat pengeluaran. Stok terhad, tempah segera.",
+          "labelNoteEn": "This model is ending production. Limited stock, book soon.",
           "image": "assets/img/cars/proton-s70.webp",
           "rate": 2.5,
           "rebate": 0,

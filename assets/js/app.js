@@ -79,7 +79,7 @@
       var p = minPrice(m);
       return '<button type="button" class="model" data-model="' + esc(m.id) + '" aria-pressed="' + (m.id === S.model) + '">' +
         '<img src="' + esc(m.image) + '" alt="">' +
-        "<b>" + esc(m.name) + "</b>" + (m.comingSoon ? '<small class="soon-tag">Coming Soon</small>' : "<small>" + (isFinite(p) ? L("Dari ", "From ") + rm(p) : L("Hubungi kami", "Contact us")) + "</small>") + "</button>";
+        "<b>" + esc(m.name) + "</b>" + (m.comingSoon ? '<small class="soon-tag">Coming Soon</small>' : "<small>" + (isFinite(p) ? L("Dari ", "From ") + rm(p) : L("Hubungi kami", "Contact us")) + "</small>") + (!m.comingSoon && m.label ? '<small class="eop-tag">' + esc(m.label) + "</small>" : "") + "</button>";
     }).join("");
   }
   function renderVariants() {
@@ -115,7 +115,13 @@
     document.querySelector(".settings").hidden = soon;
     document.querySelector(".slip").hidden = soon;
     $("soonBox").hidden = !soon;
-    $("stageBadge").hidden = !soon;
+    var badge = soon ? "Coming Soon" : (mm.label || "");
+    $("stageBadge").hidden = !badge;
+    $("stageBadge").textContent = badge;
+    $("stageBadge").classList.toggle("eop", !soon && !!mm.label);
+    var note = !soon && mm.label ? L(mm.labelNoteMs || "", mm.labelNoteEn || mm.labelNoteMs || "") : "";
+    $("eopNote").hidden = !note;
+    $("eopNote").textContent = note;
     if ($("insurans")) $("insurans").hidden = soon;
     if (soon) {
       $("soonName").textContent = brandById(S.brand).name + " " + mm.name;

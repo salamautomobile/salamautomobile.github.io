@@ -43,6 +43,9 @@
             '<label class="check"><input type="checkbox" data-k="comingSoon"' + (m.comingSoon ? " checked" : "") + "> Coming Soon / Open for Booking (sembunyi kalkulator)</label>" +
             '<label>Penerangan Coming Soon (BM)<input type="text" data-k="descMs" value="' + esc(m.descMs || "") + '"></label>' +
             '<label>Penerangan Coming Soon (EN)<input type="text" data-k="descEn" value="' + esc(m.descEn || "") + '"></label>' +
+            '<label>Label kad (contoh: End of Production, kosong = tiada)<input type="text" data-k="label" value="' + esc(m.label || "") + '"></label>' +
+            '<label>Nota label (BM)<input type="text" data-k="labelNoteMs" value="' + esc(m.labelNoteMs || "") + '"></label>' +
+            '<label>Nota label (EN)<input type="text" data-k="labelNoteEn" value="' + esc(m.labelNoteEn || "") + '"></label>' +
           "</div>" +
           '<div class="img-row"><label class="lbl" style="margin:0">Gambar kereta (URL, latar lutsinar .webp/.png)<input type="text" data-k="image" value="' + esc(m.image) + '"></label>' +
             '<label class="btn btn-line">Upload gambar<input type="file" accept="image/png,image/webp,image/jpeg" data-upload-car hidden></label></div>' +
@@ -70,7 +73,7 @@
       if (t.dataset.k) {
         var k = t.dataset.k;
         if (k === "active" || k === "comingSoon") at.m[k] = t.checked;
-        else if (k === "name" || k === "image" || k === "descMs" || k === "descEn") at.m[k] = t.value;
+        else if (k === "name" || k === "image" || k === "descMs" || k === "descEn" || k === "label" || k === "labelNoteMs" || k === "labelNoteEn") at.m[k] = t.value;
         else at.m[k] = num(t.value);
         if (k === "image") { var img = t.closest("details").querySelector("summary img"); img.src = t.value; }
       } else if (t.dataset.vk) {
