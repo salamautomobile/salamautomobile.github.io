@@ -94,35 +94,6 @@ window.SALAM_DEFAULT_CONFIG = {
           ]
         },
         {
-          "id": "s70",
-          "name": "S70 1.5TD",
-          "label": "End of Production",
-          "labelNoteMs": "Pengeluaran model ini telah dihentikan. Tertakluk kepada stok yang masih ada, hubungi kami untuk semak.",
-          "labelNoteEn": "Production of this model has ended. Subject to remaining stock, contact us to check.",
-          "image": "assets/img/cars/proton-s70.webp",
-          "rate": 2.5,
-          "rebate": 0,
-          "roadtax": 90,
-          "active": true,
-          "variants": [
-            {
-              "name": "S70 1.5TD Premium",
-              "price": 79800,
-              "insurance": 2511.05
-            },
-            {
-              "name": "S70 1.5TD Flagship",
-              "price": 89800,
-              "insurance": 2786.65
-            },
-            {
-              "name": "S70 1.5TD Flagship X",
-              "price": 94800,
-              "insurance": 2924.45
-            }
-          ]
-        },
-        {
           "id": "s70-rs",
           "name": "S70 1.5T RS",
           "image": "assets/img/cars/proton-s70-rs.webp",
