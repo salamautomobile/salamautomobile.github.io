@@ -50,7 +50,7 @@ window.SALAM_DEFAULT_CONFIG = {
           "id": "saga",
           "name": "Saga",
           "image": "assets/img/cars/proton-saga.webp",
-          "rate": 3,
+          "rate": 3.3,
           "rebate": 0,
           "roadtax": 90,
           "active": true,
