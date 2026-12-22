@@ -1,6 +1,8 @@
 /* Salam Automobile – halaman Admin */
 (function () {
   "use strict";
+  /* Halaman Admin tidak boleh dipaparkan di dalam laman orang lain (elak clickjacking). */
+  if (window.top !== window.self) { document.documentElement.textContent = ""; return; }
   var API = ((window.SALAM_SETTINGS || {}).appsScriptUrl || "").trim();
   var PW_KEY = "salam_admin_pw";
   var C = JSON.parse(JSON.stringify(window.SALAM_DEFAULT_CONFIG));

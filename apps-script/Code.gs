@@ -14,10 +14,11 @@
  */
 
 // ====== TETAPAN – UBAH DI SINI ======
-const ADMIN_PASSWORD = 'TUKAR-PASSWORD-INI';      // WAJIB tukar. Minimum 8 aksara.
+const ADMIN_PASSWORD = 'TUKAR-PASSWORD-INI';      // WAJIB tukar. Minimum 12 aksara.
 const SPREADSHEET_ID = '1L-LWCiD7sOyTgykSZiEPjNZbeY_SN377K7LpjE96Ap8';
 const ADD_TO_LIVE = true;                          // true = lead baru juga masuk tab "Live"
 const NOTIFY_BY_EMAIL = true;                      // true = emel notifikasi lead baru ke akaun Google yang deploy skrip ini
+const MAX_LEADS_PER_HOUR = 40;                     // had borang sejam, elak spam memenuhkan Sheet & emel
 const PHOTO_FOLDER_NAME = 'Salam Automobile – Gambar Website';
 // ====================================
 
@@ -67,13 +68,27 @@ function clean(v, max) {
 }
 
 function auth(body) {
-  const cache = CacheService.getScriptCache();
-  const fails = Number(cache.get('fails') || 0);
-  if (fails >= 10) throw new Error('Terlalu banyak cubaan. Cuba lagi selepas 10 minit.');
-  if (ADMIN_PASSWORD === 'TUKAR-PASSWORD-INI' || ADMIN_PASSWORD.length < 8) throw new Error('Sila tukar ADMIN_PASSWORD dalam Apps Script dahulu.');
-  const ok = typeof body.password === 'string' && body.password === ADMIN_PASSWORD;
-  if (!ok) cache.put('fails', String(fails + 1), 600);
-  return ok;
+  if (ADMIN_PASSWORD === 'TUKAR-PASSWORD-INI' || ADMIN_PASSWORD.length < 12) throw new Error('Sila tukar ADMIN_PASSWORD (minimum 12 aksara) dalam Apps Script dahulu.');
+  // Semakan dibuat satu demi satu, supaya had 10 cubaan tidak boleh dilepasi dengan banyak permintaan serentak
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const cache = CacheService.getScriptCache();
+    const fails = Number(cache.get('fails') || 0);
+    if (fails >= 10) throw new Error('Terlalu banyak cubaan. Cuba lagi selepas 10 minit.');
+    const ok = typeof body.password === 'string' && body.password === ADMIN_PASSWORD;
+    if (!ok) {
+      cache.put('fails', String(fails + 1), 600);
+      if (fails + 1 === 10 && NOTIFY_BY_EMAIL) amaran();
+    }
+    return ok;
+  } finally { lock.releaseLock(); }
+}
+function amaran() {
+  try {
+    const to = Session.getEffectiveUser().getEmail();
+    if (to) MailApp.sendEmail(to, 'AMARAN: cubaan masuk Admin website', 'Ada 10 cubaan password salah di halaman Admin. Log masuk dikunci 10 minit. Jika bukan anda, tukar ADMIN_PASSWORD.');
+  } catch (e) {}
 }
 function requireAuth(body) { if (!auth(body)) throw new Error('Password salah'); }
 
@@ -95,17 +110,21 @@ function saveLead(b) {
 
   const cache = CacheService.getScriptCache();
   if (cache.get('lead_' + phone)) return { ok: true, duplicate: true };   // elak hantar berganda dalam 2 minit
-  cache.put('lead_' + phone, '1', 120);
+  const gaji = Number(b.gaji);
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    const jam = 'leads_' + Math.floor(Date.now() / 3600000), kira = Number(cache.get(jam) || 0);
+    if (kira >= MAX_LEADS_PER_HOUR) return { ok: false, error: 'Borang sibuk. Sila WhatsApp kami terus.' };
+    cache.put(jam, String(kira + 1), 3700);
+    cache.put('lead_' + phone, '1', 120);
     const now = new Date();
     const id = Utilities.getUuid().slice(0, 8);
     const intl = phone.replace(/^\+/, '').replace(/^0/, '60');
     const phoneText = "'" + phone;                  // simpan sebagai teks supaya 0 di depan kekal
     const row = [now, nama, phoneText, clean(b.lokasi, 80), clean(b.model, 80), clean(b.kerja, 30),
-      Number(b.gaji) || '', clean(b.calc, 600), 'Lead baru', '', '', 'https://wa.me/' + intl, id];
+      (gaji > 0 && gaji < 1000000) ? gaji : '', clean(b.calc, 600), 'Lead baru', '', '', 'https://wa.me/' + intl, id];
     sheet(LEADS_SHEET, LEADS_HEADERS).appendRow(row);
 
     if (ADD_TO_LIVE) {

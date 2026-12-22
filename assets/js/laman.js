@@ -9,7 +9,9 @@ let KERETA=[]; const S={id:'saga',w:0,a:0,b:2,tab:'',mod:'beza',dm:'pct',d:10,dr
 
 /* Harga Axia baharu. Terpakai hanya selagi halaman Admin masih menyimpan harga lama; bila Admin dikemas kini, harga Admin yang digunakan. */
 const AXIA={40800:33900,42200:38500,46200:43000,51700:49000};
-function bina(){CF.brands.forEach(b=>b.models.forEach(m=>{if(m.id==='axia')m.variants.forEach(v=>v.price=AXIA[v.price]||v.price)}));KERETA=CF.brands.flatMap(b=>b.models.filter(m=>m.active!==false&&!m.comingSoon&&SP[m.id]).map(m=>{const s=SP[m.id],vi=s.vi||s.v.map((_,i)=>i);
+/* Teks daripada tetapan Admin dibersihkan dahulu supaya kod tidak boleh diselitkan ke dalam halaman. */
+const bersih=s=>String(s==null?'':s).replace(/[<>"'&`]/g,'').slice(0,80);
+function bina(){CF.brands.forEach(b=>{b.name=bersih(b.name);b.id=bersih(b.id)});CF.calculator.years=(CF.calculator.years||[]).map(Number).filter(n=>n>0&&n<=9);if(!CF.calculator.years.length)CF.calculator.years=[5,7,9];CF.brands.forEach(b=>b.models.forEach(m=>{m.name=bersih(m.name);m.rate=+m.rate||0;if(m.id==='axia')m.variants.forEach(v=>v.price=AXIA[v.price]||v.price)}));KERETA=CF.brands.flatMap(b=>b.models.filter(m=>m.active!==false&&!m.comingSoon&&SP[m.id]).map(m=>{const s=SP[m.id],vi=s.vi||s.v.map((_,i)=>i);
   return{id:m.id,b:b.name,n:m.name.replace(' 1.5T',''),r:m.rate,ev:!!s.ev,s,v:s.v.map((n,i)=>({n,p:+(m.variants[vi[i]]||{}).price||0,i:+(m.variants[vi[i]]||{}).insurance||0})),w:WR[m.id]}}))}
 const K=(id=S.id)=>KERETA.find(k=>k.id===id)||KERETA[0], penuh=k=>k.b+' '+k.n, gbr=(k,w=0)=>`assets/car/${k.w[w][2]}.webp`,kecil=(k,w=0)=>`assets/car/k-${k.w[w][2]}.webp`;
 function kira(k,vi,d=10,y=9,ncd=0,rmDp=null){const v=k.v[vi],ins=v.i*(1-ncd/100),otr=v.p+ins,dp=rmDp==null?otr*d/100:Math.min(rmDp,otr),loan=otr-dp;return{ins,otr,dp,loan,mo:loan*(1+k.r/100*y)/(12*y)}}
@@ -168,5 +170,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230041').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230053').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }
