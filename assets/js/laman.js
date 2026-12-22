@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i), SP=window.SPEK, WR=window.WARNA; let CF=w
 const LIVE=/github\.io$/.test(location.hostname);           // draf tidak menyentuh Google Sheet
 const API='https://script.google.com/macros/s/AKfycbysnSqm5cZd6ef0t64ZqUSmYsB1RDtAMNrVb_2KkoI6Y-ropddyLrR_2vUfUdfFj2D5/exec';
 const rm=n=>'RM'+Math.round(n).toLocaleString('en-MY'), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const TAB={luar:'Luar',kabin:'Kerusi',dash:'Dashboard',meter:'Meter',rim:'Rim',kamera:'Kamera',aircond:'Aircond'};
+const TAB={luar:'Luar',kabin:'Interior',dash:'Dashboard',meter:'Meter',rim:'Rim',kamera:'Kamera',aircond:'Aircond',skrin:'Skrin'};
 let KERETA=[]; const S={id:'saga',w:0,a:0,b:2,tab:'',mod:'beza',dm:'pct',d:10,drm:5000,y:9,n:0,kv:0,gaji:2500}; let show3d=null;
 
 /* Harga Axia baharu. Terpakai hanya selagi halaman Admin masih menyimpan harga lama; bila Admin dikemas kini, harga Admin yang digunakan. */
@@ -56,8 +56,10 @@ function paparBeza(){const k=K(),s=k.s,A=k.v[S.a],B=k.v[S.b],ca=kira(k,S.a),cb=k
   $('haA').textContent=rm(A.p);$('haB').textContent=rm(B.p);$('buA').textContent='Serendah '+rm(ca.mo)+' Sebulan';$('buB').textContent='Serendah '+rm(cb.mo)+' Sebulan';
   const F=Object.keys(s.foto);$('geserwrap').hidden=!F.length;
   if(F.length){if(!F.includes(S.tab))S.tab=F[0];$('tab').hidden=F.length<2;$('tab').innerHTML=F.map(f=>`<button data-t="${f}" aria-pressed="${f===S.tab}">${TAB[f]}</button>`).join('');
-    const sama={bezza:1,myvi:1}[k.id],u=i=>`assets/spek/${k.id}-${S.tab}-${i===sama?0:i}.webp?v=2`,c=s.foto[S.tab];$('ga').src=u(S.a);$('gb').src=u(S.b);$('ga').alt=A.n+': '+c[S.a];$('gb').alt=B.n+': '+c[S.b];rangka($('geser'),$('ga'),$('gb'));
-    $('geser').classList.toggle('luar',S.tab==='luar');$('la').textContent=A.n;$('lb').textContent=B.n;$('kap').innerHTML=c[S.a]===c[S.b]?`<span>Bahagian ini sama: ${esc(c[S.a])}</span>`:`<span>${esc(c[S.a])}</span><span>${esc(c[S.b])}</span>`}
+    /* f.sama: bahagian yang serupa pada semua varian, jadi satu gambar sahaja. f.g: varian mana guna gambar mana. */
+    const f=s.foto[S.tab],c=Array.isArray(f)?f:f.v||k.v.map(()=>f.sama),sama={bezza:1,myvi:1}[k.id],no=i=>f.sama?0:f.g?f.g[i]:i===sama?0:i,u=i=>`assets/spek/${k.id}-${S.tab}-${no(i)}.webp?v=2`,satu=no(S.a)===no(S.b);
+    $('geser').classList.toggle('satu',satu);$('lencana').hidden=!satu;$('lencanaT').textContent=f.sama&&k.v.length>2?'Sama untuk semua varian':S.a===S.b&&!f.sama?'Varian '+A.n:'Sama untuk kedua-dua varian';$('gs').disabled=satu;$('nota1').hidden=!f.nota;$('nota1').textContent=f.nota||'';$('ga').src=u(S.a);$('gb').src=u(S.b);$('ga').alt=A.n+': '+c[S.a];$('gb').alt=B.n+': '+c[S.b];rangka($('geser'),$('ga'),$('gb'));
+    $('geser').classList.toggle('luar',S.tab==='luar');$('la').textContent=A.n;$('lb').textContent=B.n;$('kap').innerHTML=satu?`<span>${esc(c[S.a])}</span>`:c[S.a]===c[S.b]?`<span>Bahagian ini sama: ${esc(c[S.a])}</span>`:`<span>${esc(c[S.a])}</span><span>${esc(c[S.b])}</span>`}
   const baris=Object.values(s.s).flat(),lain=baris.filter(r=>r[S.a+1]!==r[S.b+1]).length,dp=B.p-A.p,dm=Math.round(cb.mo)-Math.round(ca.mo),L=dp<0?A:B;
   $('jum').innerHTML=S.a===S.b?'<p>Pilih dua varian yang berlainan untuk banding.</p>':`<p><strong>${rm(Math.abs(dp))}</strong><span>Beza Harga</span></p><p><strong>${rm(Math.abs(dm))}</strong><span>Beza Sebulan (Deposit 10%, 9 Tahun)</span></p><p><strong>${lain}</strong><span>Spek Berbeza</span></p>`;
   const lo=Math.min(S.a,S.b),hi=Math.max(S.a,S.b),P=s.plus.filter(p=>p[2]>lo&&p[2]<=hi);$('tambah').hidden=!P.length;$('tambahTajuk').textContent=`Lebih Dalam ${k.n} ${k.v[hi].n}`;
@@ -104,10 +106,10 @@ klik('tab','[data-t]',d=>{S.tab=d.t;paparBeza()});
 const setGaris=p=>{p=Math.max(0,Math.min(100,p));$('gs').value=p;$('geser').style.setProperty('--p',p+'%')};
 $('gs').oninput=e=>setGaris(+e.target.value);
 {const g=$('geser');let tarik=false;const ikut=e=>{const r=g.getBoundingClientRect();setGaris((e.clientX-r.left)/r.width*100)};
-g.addEventListener('pointerdown',e=>{if(e.button)return;tarik=true;g.classList.remove('ajak');g.classList.add('ditarik');g.setPointerCapture(e.pointerId);ikut(e)});
+g.addEventListener('pointerdown',e=>{if(e.button||g.classList.contains('satu'))return;tarik=true;g.classList.remove('ajak');g.classList.add('ditarik');g.setPointerCapture(e.pointerId);ikut(e)});
 g.addEventListener('pointermove',e=>{if(tarik)ikut(e)});for(const t of['pointerup','pointercancel'])g.addEventListener(t,()=>{tarik=false;g.classList.remove('ditarik')});
 g.addEventListener('dragstart',e=>e.preventDefault());
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();(function ajak(){if(g.classList.contains('tunggu'))return setTimeout(ajak,250);g.classList.add('ajak');setTimeout(()=>g.classList.remove('ajak'),2400)})()},{threshold:.6}).observe(g)}
+new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();(function ajak(){if(g.classList.contains('tunggu')||g.classList.contains('satu'))return setTimeout(ajak,250);g.classList.add('ajak');setTimeout(()=>g.classList.remove('ajak'),2400)})()},{threshold:.6}).observe(g)}
 
 klik('mod','[data-m]',d=>{S.mod=d.m;paparBeza()});
 $('km').onchange=e=>pilih(e.target.value);$('kv').onchange=e=>{S.kv=+e.target.value;paparKira();pautan()};
@@ -180,5 +182,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230214').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230231').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }

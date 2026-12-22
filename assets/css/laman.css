@@ -211,3 +211,9 @@ img.tunggu{color:transparent;background:linear-gradient(100deg,var(--r1) 35%,var
 .naik.ada{opacity:1;visibility:visible;transform:none}.naik:active{transform:scale(.92)}.naik svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(min-width:1180px){.naik{right:24px;bottom:24px}}
 .sorok{opacity:0}.timbul{animation:timbul .38s cubic-bezier(.2,.7,.3,1)}@keyframes timbul{from{opacity:0;transform:translateY(16px)}}.urus li.timbul:nth-child(2){animation-duration:.46s}.urus li.timbul:nth-child(3){animation-duration:.54s}.urus li.timbul:nth-child(4){animation-duration:.62s}
 @media(max-width:1179px){body[data-kini=perbezaan] footer{padding-bottom:calc(196px + env(safe-area-inset-bottom))}}
+/* Bahagian yang sama pada semua varian: satu gambar, tiada garis tarik */
+.geser.satu{cursor:default}.geser.satu .garis,.geser.satu .lbl,.geser.satu input{display:none}.geser.satu #ga{clip-path:none}
+.lencana{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(22,24,28,.9);color:#fff;font-size:14.5px;line-height:1.2;box-shadow:0 4px 14px rgba(0,0,0,.3)}.lencana[hidden]{display:none}.lencana svg{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--emas);fill:none;stroke:var(--arang);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.lencana b{font-weight:700}
+.geser.satu~.kap{font-weight:700;color:var(--emas2);padding-bottom:4px;font-size:16px}.geser.satu~.kap span:last-child{text-align:left}.nota1{margin:0;padding:10px 14px 14px;font-size:14.5px;line-height:1.5;color:#d3d6db;border-top:1px solid var(--garis)}.geser.satu~.nota1{border-top:0;padding-top:0}
+.lencana{top:auto;bottom:12px}.geser.satu~.kap:has(+.nota1[hidden]){padding-bottom:14px}
+.geser.satu.luar .lencana{top:12px;bottom:auto}
