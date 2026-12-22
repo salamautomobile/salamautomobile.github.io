@@ -34,11 +34,11 @@ apps-script/Code.gs      Kod Google Apps Script (penghubung Google Sheet)
 
 Website dihoskan percuma di GitHub Pages (organization `salamautomobile`, repo `salamautomobile.github.io`, branch **main**, folder **/ (root)**).
 
-- Website: https://salamautomobile.github.io
-- Kalkulator Loan: https://salamautomobile.github.io/kalkulator.html
-- Delivery: https://salamautomobile.github.io/delivery.html
-- Versi English: https://salamautomobile.github.io/?lang=en
-- Admin: https://salamautomobile.github.io/admin.html
+- Website: https://SalamAutomobile.github.io
+- Kalkulator Loan: https://SalamAutomobile.github.io/kalkulator.html
+- Delivery: https://SalamAutomobile.github.io/delivery.html
+- Versi English: https://SalamAutomobile.github.io/?lang=en
+- Admin: https://SalamAutomobile.github.io/admin.html
 
 Setiap perubahan yang digabungkan ke `main` akan naik ke website dalam 1–2 minit.
 
