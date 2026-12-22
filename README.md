@@ -17,17 +17,16 @@ Website rasmi Salam Automobile (Muhammad Nabil Ahnaf, Authorised Sales Advisor P
 ## Struktur fail
 
 ```
-index.html               Laman utama (pengenalan, perkhidmatan, trade-in)
-kalkulator.html          Kalkulator loan + anggaran insurans & cukai jalan
-delivery.html            Galeri serahan kunci pelanggan
-admin.html               Halaman Admin
-assets/css/style.css     Reka bentuk
-assets/js/app.js         Kalkulator, galeri, borang
-assets/js/i18n.js        Pilihan bahasa BM / EN (teks EN pada atribut data-en dalam HTML)
-assets/js/admin.js       Logik Admin
-assets/js/data.js        Harga asal (dari Excel PROTON/PERODUA LIVE CALCULATOR)
-assets/js/settings.js    URL Apps Script (sambungan Google Sheet)
-assets/img/              Logo, gambar founder, kereta (tanpa latar), delivery
+index.html               Website (semua window: Utama, Perbezaan, Kira, Gaji, Delivery, Semak)
+kalkulator.html          Pautan lama, terus ke index.html#kira
+delivery.html            Pautan lama, terus ke index.html#delivery
+admin.html               Halaman Admin (guna style.css, admin.js, data.js, settings.js)
+assets/css/laman.css     Reka bentuk website
+assets/js/laman.js       Window, kiraan, borang, WhatsApp
+assets/js/pameran.js     Showroom 3D (three.js dalam assets/vendor)
+assets/js/bahasa.js      Terjemahan English
+assets/js/spek.js        Spek, warna dan harga sandaran setiap varian
+assets/car, spek, delivery, img   Gambar
 apps-script/Code.gs      Kod Google Apps Script (penghubung Google Sheet)
 ```
 
