@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--garis)}footer .tag{justify-content:center;marg
 @keyframes kelip{0%,64%{opacity:0}66%{opacity:.9}67.5%{opacity:0}69%,81%{opacity:.9}82%,100%{opacity:0}}
 @media(hover:hover){.btn:hover .keta{animation:enjin .16s infinite alternate}.btn:hover .keta .lampu{animation:none;opacity:.95}.btn:hover .keta .roda{animation:pusing .5s linear infinite}.btn:has(.keta):hover::after{opacity:1;animation:jalan .45s linear infinite}}
 @keyframes enjin{to{transform:translateY(-1.2px)}}@keyframes pusing{to{transform:rotate(360deg)}}@keyframes jalan{to{transform:translateX(-28px)}}
-.btn.pandu .keta{animation:pecut .42s cubic-bezier(.6,-.35,.9,.6) forwards!important}.btn.pandu .lampu{animation:none!important;opacity:1!important}.btn.pandu .roda{animation:pusing .14s linear infinite!important}.btn.pandu::after{opacity:1!important;animation:jalan .14s linear infinite!important}
+.btn.pandu .keta{animation:pecut .2s cubic-bezier(.6,-.35,.9,.6) forwards!important}.btn.pandu .lampu{animation:none!important;opacity:1!important}.btn.pandu .roda{animation:pusing .14s linear infinite!important}.btn.pandu::after{opacity:1!important;animation:jalan .14s linear infinite!important}
 @keyframes pecut{to{transform:translateX(150px)}}
 .sibuk .keta{animation:enjin .1s infinite alternate!important}.sibuk .roda{animation:pusing .2s linear infinite!important}.sibuk .lampu{animation:none!important;opacity:1!important}.sibuk::after{opacity:1!important;animation:jalan .2s linear infinite!important}
 /* WhatsApp berdering, ikon menu dilukis semula apabila dibuka */
@@ -131,15 +131,8 @@ footer{border-top:1px solid var(--garis)}footer .tag{justify-content:center;marg
 .lukis svg:first-child *{stroke-dasharray:1;animation:lukis .75s cubic-bezier(.5,0,.2,1) both}@keyframes lukis{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .pintu a:active svg:first-child{transform:scale(1.18) rotate(-6deg)}.pintu svg:first-child{transition:transform .2s cubic-bezier(.2,.8,.3,1.500)}
 
-/* Tirai emas semasa tukar window */
-.tirai{position:fixed;inset:-2px -30vw;z-index:40;visibility:hidden;pointer-events:none;background:var(--arang);clip-path:polygon(0 0,0 0,0 100%,0 100%);display:grid;place-items:center}
-.tirai i{position:absolute;inset:0;background:var(--lg);clip-path:polygon(0 0,0 0,0 100%,0 100%)}
-.tirai div{display:grid;justify-items:center;gap:14px;color:var(--emas);font-size:clamp(17px,2vw,24px);font-stretch:118%;opacity:0}.tirai img{width:clamp(150px,18vw,230px)}
-.tirai.jalan{visibility:visible;animation:tirai .82s cubic-bezier(.65,0,.3,1)}.tirai.jalan i{animation:tepi .82s cubic-bezier(.65,0,.3,1)}.tirai.jalan div{animation:tanda .82s}
-@keyframes tirai{0%{clip-path:polygon(0 0,0 0,-24vh 100%,-24vh 100%)}40%,54%{clip-path:polygon(0 0,130% 0,100% 100%,-24vh 100%)}100%{clip-path:polygon(130% 0,130% 0,104% 100%,100% 100%)}}
-@keyframes tepi{0%{clip-path:polygon(0 0,60% 0,45% 100%,-20% 100%)}40%{clip-path:polygon(112% 0,130% 0,130% 100%,100% 100%)}54%{clip-path:polygon(0 0,0 0,-14% 100%,-14% 100%)}100%{clip-path:polygon(60% 0,130% 0,130% 100%,45% 100%)}}
-@keyframes tanda{0%,22%{opacity:0;transform:scale(.92)}42%,58%{opacity:1;transform:none}80%,100%{opacity:0}}
-.masuk>*{animation:masuk .55s .06s cubic-bezier(.16,.9,.3,1) both}.masuk>*+*{animation-delay:.14s}@keyframes masuk{from{transform:translateX(38px);opacity:0}}
+/* Tukar window: fade ringkas sahaja */
+.masuk{animation:masuk .16s ease-out}@keyframes masuk{from{opacity:0}}
 html{overflow-x:clip}main:focus{outline:0}.hal{overflow-x:clip;min-height:calc(100svh - 62px);background:var(--arang)}.hal[data-hal=perbezaan]{background:#fff}.hal[data-hal=kira],.hal[data-hal=kelayakan]{background:var(--lantai)}.hal[data-hal=gaji]{background:#f7b545}
 
 @media(max-width:1049px){.links{display:none}}@media(min-width:900px) and (max-width:1049px){.tabbar{display:grid!important}}
@@ -204,3 +197,12 @@ footer{background:#0d0e11;padding-top:44px}footer img{width:min(230px,58vw);marg
 @media(max-width:1179px){footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
 .atas .cta{row-gap:18px}.pil small{white-space:nowrap;font-stretch:88%}
 #glist *{text-wrap:balance}
+/* Rangka (skeleton): muncul lewat sedikit supaya gambar yang laju tidak berkelip */
+.tunggu{--r1:#dfe2e6;--r2:#f3f4f6}.deliv .tunggu,.pentas.tunggu{--r1:#23272e;--r2:#3a404a}
+@keyframes rangka{to{background-position:-200% 0}}@keyframes rangkanampak{from{opacity:0}}
+img.tunggu{color:transparent;background:linear-gradient(100deg,var(--r1) 35%,var(--r2) 50%,var(--r1) 65%) 0 0/200% 100%;animation:rangka 1.3s linear infinite}
+.geser img,#statik{transition:opacity .22s}.geser.tunggu img,.pentas.tunggu #statik{opacity:0;transition:none}
+.geser::before,.pentas::before{content:none}.geser.tunggu::before,.pentas.tunggu:not(.siap)::before{content:"";position:absolute;background:linear-gradient(100deg,var(--r1) 35%,var(--r2) 50%,var(--r1) 65%) 0 0/200% 100%;animation:rangka 1.3s linear infinite,rangkanampak .2s .12s both}
+.geser.tunggu::before{inset:0}.geser.tunggu .garis{opacity:.35}
+.pentas.tunggu:not(.siap)::before{left:50%;top:50%;width:min(76%,560px);aspect-ratio:44/19;transform:translate(-50%,-46%);-webkit-mask:var(--siluet) center/contain no-repeat;mask:var(--siluet) center/contain no-repeat;--siluet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 19'%3E%3Cpath d='M2.500 14.500c-.6-3.400.8-5.200 4.300-5.700l5.400-4.300C13.800 3.300 15.300 2.800 17.300 2.800h7c2.100 0 3.600.6 5.200 1.900l4.600 3.700 4.700 1c1.800.4 2.700 1.500 2.700 3.200v1.900z'/%3E%3Ccircle cx='11.500' cy='14.500' r='3.600'/%3E%3Ccircle cx='32.500' cy='14.500' r='3.600'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:reduce){.masuk,.tunggu,.tunggu::before{animation:none!important}}
