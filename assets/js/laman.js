@@ -17,14 +17,14 @@ function kira(k,vi,d=10,y=9,ncd=0,rmDp=null){const v=k.v[vi],ins=v.i*(1-ncd/100)
 /* ---------- WhatsApp: setiap butang bawa maklumat bahagian masing-masing ---------- */
 const kiraS=(k=K())=>kira(k,S.kv,S.d,S.y,NCD[S.n],S.dm==='rm'?S.drm:null),pctS=c=>(c.dp/c.otr*100).toFixed(c.dp/c.otr*100%1<.05?0:1);
 let L='ms';
-const wa=t=>'https://wa.me/'+String(CF.business.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent('Assalamualaikum Salam Automobile, '+t);
+const wa=t=>'https://wa.me/'+String(CF.business.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent('Assalamualaikum Encik Nabil, '+t);
 function pautan(){const k=K(),A=k.v[S.a],B=k.v[S.b],c=kiraS(k);
   const T=L==='en'?{umum:'I would like to ask about a new Proton or Perodua.',
-  model:`I am interested in the ${penuh(k)} in ${k.w[S.w][0]}. Could you share the price and current promotions?`,
+  model:`I am interested in the ${penuh(k)}. Could you share the price and information about this car?`,
   beza:`I am choosing between the ${penuh(k)} ${A.n} and ${B.n}. Which variant suits me better?`,
   kira:`I am interested in this calculation:\n\n${penuh(k)} ${k.v[S.kv].n}\nOTR price with insurance: ${rm(c.otr)}\nDeposit: ${rm(c.dp)} (${pctS(c)}%)\nTenure: ${S.y} years, rate ${k.r}%\nEstimated instalment: ${rm(c.mo)} a month\n\nCould you check my eligibility?`,
   trade:'I would like to check the trade-in value of my old car. I will send the details and a photo of the grant.'}:{umum:'saya ingin bertanya tentang kereta baharu Proton atau Perodua.',
-  model:`saya berminat dengan ${penuh(k)} warna ${k.w[S.w][0]}. Boleh kongsikan harga dan promosi semasa?`,
+  model:`saya berminat dengan model ${penuh(k)}. Boleh kongsikan harga dan info tentang kereta ini?`,
   beza:`saya tengah pilih antara ${penuh(k)} ${A.n} dengan ${B.n}. Varian mana lebih sesuai untuk saya?`,
   kira:`saya berminat dengan kiraan ini:\n\n${penuh(k)} ${k.v[S.kv].n}\nHarga OTR termasuk insurans: ${rm(c.otr)}\nDeposit: ${rm(c.dp)} (${pctS(c)}%)\nTempoh: ${S.y} tahun, kadar ${k.r}%\nAnggaran ansuran: ${rm(c.mo)} sebulan\n\nBoleh bantu semak kelayakan saya?`,
   trade:'saya ingin semak nilai trade-in kereta lama. Butiran dan gambar geran akan saya hantar.'};
@@ -168,5 +168,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230039').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230041').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }
