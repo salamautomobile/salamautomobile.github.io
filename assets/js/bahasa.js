@@ -5,7 +5,7 @@ const D={
 // menu, tajuk dan butang
 "utama":"Home","varian":"Variant","kira":"Loan","gaji":"Salary","delivery":"Delivery","semak":"Check",
 "perbezaan varian":"Compare Variants","kira ansuran":"Loan Calculator","ikut gaji":"By Salary","semak kelayakan":"Check Eligibility",
-"banding spek dan gambar":"Compare specs and photos","deposit ikut % atau rm":"Deposit by % or RM","kereta yang muat bajet":"Cars that fit your budget","gambar serahan pelanggan":"Customer handover photos","percuma, tiada komitmen":"Free, no commitment",
+"banding spek dan gambar":"Compare specs and photos","deposit ikut % atau rm":"Deposit by % or RM","kereta ikut bajet anda":"Cars that fit your budget","gambar serahan pelanggan":"Customer handover photos","percuma, tiada komitmen":"Free, no commitment",
 "terus ke semak kelayakan":"Skip to eligibility check","miliki kereta baru idaman anda":"Own your dream new car","bersama salam automobile":"with Salam Automobile",
 "lihat perbezaan":"Compare Variants","tanya nabil":"Ask Nabil","sebulan":"a month","serendah":"From",
 // perbezaan
@@ -44,7 +44,7 @@ const D={
 // ayat yang mengandungi angka, model atau varian
 const P=[
 [/^serendah (rm[\d,]+) sebulan$/i,m=>`From ${m[1]} a month`],[/^harga dari (rm[\d,]+)$/i,m=>`Price from ${m[1]}`],[/^bersamaan (.+)$/i,m=>`Equals ${m[1]}`],[/^(\d) thn$/i,m=>`${m[1]} yrs`],
-[/^(.+), kadar ([\d.]+%) setahun$/i,m=>`${m[1]}, ${m[2]} a year`],[/^muat sampai (.+)$/i,m=>`Fits up to ${m[1]}`],[/^bermula dari (.+)$/i,m=>`From ${m[1]} up`],[/^hanya (.+)$/i,m=>`${m[1]} only`],[/^lebih dalam (.+)$/i,m=>`More in ${m[1]}`],
+[/^(.+), kadar ([\d.]+%) setahun$/i,m=>`${m[1]}, ${m[2]} a year`],[/^mampu milik hingga varian (.+)$/i,m=>`Affordable up to ${m[1]}`],[/^bermula dari (.+)$/i,m=>`From ${m[1]} up`],[/^hanya (.+)$/i,m=>`${m[1]} only`],[/^lebih dalam (.+)$/i,m=>`More in ${m[1]}`],
 [/^perbezaan varian (.+)$/i,m=>`Compare ${m[1]} variants`],[/^perbezaan (.+) dan (.+)$/i,m=>`Compare ${m[1]} and ${m[2]}`],[/^varian (.+)$/i,m=>`${m[1]} variant`],
 [/^bahagian ini sama: (.+)$/i,m=>`Same on both: ${ayat(m[1])}`],[/^sama untuk semua varian: (.+)\.$/i,m=>`Same on all variants: ${ayat(m[1])}.`],
 [/^rim (\d+") dua tona$/i,m=>`${m[1]} two-tone rims`],[/^rim (\d+")$/i,m=>`${m[1]} rims`],[/^(\d+") dua tona$/i,m=>`${m[1]} two-tone`],[/^skrin ([\d.]+")$/i,m=>`${m[1]} screen`],[/^meter digital ([\d.]+")$/i,m=>`${m[1]} digital meter`],[/^meter ([\d.]+")$/i,m=>`${m[1]} meter`],[/^(\d) beg udara$/i,m=>`${m[1]} airbags`],[/^kamera (\d+°)$/i,m=>`${m[1]} camera`],[/^enjin ([\d.]+L)([^,]*)$/i,m=>`${m[1].toUpperCase()}${m[2]} engine`]];
