@@ -44,7 +44,7 @@ const D={
 // ayat yang mengandungi angka, model atau varian
 const P=[
 [/^serendah (rm[\d,]+) sebulan$/i,m=>`From ${m[1]} a month`],[/^harga dari (rm[\d,]+)$/i,m=>`Price from ${m[1]}`],[/^bersamaan (.+)$/i,m=>`Equals ${m[1]}`],[/^(\d) thn$/i,m=>`${m[1]} yrs`],
-[/^(.+), kadar ([\d.]+%) setahun$/i,m=>`${m[1]}, ${m[2]} a year`],[/^mampu milik hingga varian (.+)$/i,m=>`Affordable up to ${m[1]}`],[/^bermula dari (.+)$/i,m=>`From ${m[1]} up`],[/^hanya (.+)$/i,m=>`${m[1]} only`],[/^lebih dalam (.+)$/i,m=>`More in ${m[1]}`],
+[/^(.+), kadar ([\d.]+%) setahun$/i,m=>`${m[1]}, ${m[2]} a year`],[/^sesuai hingga varian (.+)$/i,m=>`Suitable up to ${m[1]}`],[/^bermula dari (.+)$/i,m=>`From ${m[1]} up`],[/^hanya (.+)$/i,m=>`${m[1]} only`],[/^lebih dalam (.+)$/i,m=>`More in ${m[1]}`],
 [/^perbezaan varian (.+)$/i,m=>`Compare ${m[1]} variants`],[/^perbezaan (.+) dan (.+)$/i,m=>`Compare ${m[1]} and ${m[2]}`],[/^varian (.+)$/i,m=>`${m[1]} variant`],
 [/^bahagian ini sama: (.+)$/i,m=>`Same on both: ${ayat(m[1])}`],[/^sama untuk semua varian: (.+)\.$/i,m=>`Same on all variants: ${ayat(m[1])}.`],
 [/^rim (\d+") dua tona$/i,m=>`${m[1]} two-tone rims`],[/^rim (\d+")$/i,m=>`${m[1]} rims`],[/^(\d+") dua tona$/i,m=>`${m[1]} two-tone`],[/^skrin ([\d.]+")$/i,m=>`${m[1]} screen`],[/^meter digital ([\d.]+")$/i,m=>`${m[1]} digital meter`],[/^meter ([\d.]+")$/i,m=>`${m[1]} meter`],[/^(\d) beg udara$/i,m=>`${m[1]} airbags`],[/^kamera (\d+°)$/i,m=>`${m[1]} camera`],[/^enjin ([\d.]+L)([^,]*)$/i,m=>`${m[1].toUpperCase()}${m[2]} engine`]];

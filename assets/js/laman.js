@@ -49,12 +49,12 @@ function paparBeza(){const k=K(),s=k.s,A=k.v[S.a],B=k.v[S.b],ca=kira(k,S.a),cb=k
   $('haA').textContent=rm(A.p);$('haB').textContent=rm(B.p);$('buA').textContent='Serendah '+rm(ca.mo)+' Sebulan';$('buB').textContent='Serendah '+rm(cb.mo)+' Sebulan';
   const F=Object.keys(s.foto);$('geserwrap').hidden=!F.length;
   if(F.length){if(!F.includes(S.tab))S.tab=F[0];$('tab').hidden=F.length<2;$('tab').innerHTML=F.map(f=>`<button data-t="${f}" aria-pressed="${f===S.tab}">${TAB[f]}</button>`).join('');
-    const sama={bezza:1,myvi:1}[k.id],u=i=>`assets/spek/${k.id}-${S.tab}-${i===sama?0:i}.webp`,c=s.foto[S.tab];$('ga').src=u(S.a);$('gb').src=u(S.b);$('ga').alt=A.n+': '+c[S.a];$('gb').alt=B.n+': '+c[S.b];
+    const sama={bezza:1,myvi:1}[k.id],u=i=>`assets/spek/${k.id}-${S.tab}-${i===sama?0:i}.webp?v=2`,c=s.foto[S.tab];$('ga').src=u(S.a);$('gb').src=u(S.b);$('ga').alt=A.n+': '+c[S.a];$('gb').alt=B.n+': '+c[S.b];
     $('geser').classList.toggle('luar',S.tab==='luar');$('la').textContent=A.n;$('lb').textContent=B.n;$('kap').innerHTML=c[S.a]===c[S.b]?`<span>Bahagian ini sama: ${esc(c[S.a])}</span>`:`<span>${esc(c[S.a])}</span><span>${esc(c[S.b])}</span>`}
   const baris=Object.values(s.s).flat(),lain=baris.filter(r=>r[S.a+1]!==r[S.b+1]).length,dp=B.p-A.p,dm=Math.round(cb.mo)-Math.round(ca.mo),L=dp<0?A:B;
   $('jum').innerHTML=S.a===S.b?'<p>Pilih dua varian yang berlainan untuk banding.</p>':`<p><strong>${rm(Math.abs(dp))}</strong><span>Beza Harga</span></p><p><strong>${rm(Math.abs(dm))}</strong><span>Beza Sebulan (Deposit 10%, 9 Tahun)</span></p><p><strong>${lain}</strong><span>Spek Berbeza</span></p>`;
   const lo=Math.min(S.a,S.b),hi=Math.max(S.a,S.b),P=s.plus.filter(p=>p[2]>lo&&p[2]<=hi);$('tambah').hidden=!P.length;$('tambahTajuk').textContent=`Lebih Dalam ${k.n} ${k.v[hi].n}`;
-  $('ciri').innerHTML=P.map(p=>`<figure><img src="assets/spek/f-${p[0]}.webp" alt="" loading="lazy" width="560" height="480"><figcaption>${esc(p[1])}<small>${p[2]===k.v.length-1?'Hanya '+esc(k.v[p[2]].n):'Bermula dari '+esc(k.v[p[2]].n)}</small></figcaption></figure>`).join('');$('ciri').scrollLeft=0;
+  $('ciri').innerHTML=P.map(p=>`<figure><img src="assets/spek/f-${p[0]}.webp?v=2" alt="" loading="lazy" width="560" height="480"><figcaption>${esc(p[1])}<small>${p[2]===k.v.length-1?'Hanya '+esc(k.v[p[2]].n):'Bermula dari '+esc(k.v[p[2]].n)}</small></figcaption></figure>`).join('');$('ciri').scrollLeft=0;
   const all=S.mod==='semua',ix=all?k.v.map((_,i)=>i):[S.a,S.b];
   $('jad').className='jad'+(all?' semua':'');$('jad').style.setProperty('--mw',(130+ix.length*96)+'px');
   const badan=Object.entries(s.s).map(([g,R])=>{const r=all?R:R.filter(r=>r[S.a+1]!==r[S.b+1]);return r.length?`<tr class="kum"><th colspan="${ix.length+1}" scope="colgroup">${g}</th></tr>`+r.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${ix.map(i=>`<td>${sel(r[i+1])}</td>`).join('')}</tr>`).join(''):''}).join('');
@@ -78,7 +78,7 @@ function paparKira(){const k=K(),v=k.v[S.kv],c=kiraS(k),rmM=S.dm==='rm';
 function paparGaji(){const had=S.gaji*.3,L=KERETA.map(k=>{let t=-1;if(!k.ev||S.gaji>=3000)k.v.forEach((v,i)=>{if(kira(k,i).mo<=had)t=i});return{k,t}}).filter(x=>x.t>=0).sort((a,b)=>kira(a.k,0).mo-kira(b.k,0).mo);
   $('gres').innerHTML=S.gaji?`<p><span>Bajet Ansuran Sehingga</span><strong>${rm(had)}</strong><span>Sebulan</span></p><p><span>Pilihan Kereta</span><strong>${L.length}</strong><span>Model</span></p>${L.length?'':'<p class="penuh"><span>Deposit Lebih Atau Trade-In Boleh Bantu. Tanya Kami Dulu.</span></p>'}`:'<p><span>Taip Gaji Untuk Lihat Kereta Yang Sesuai</span></p>';
   $('gc').innerHTML=[1800,2500,3000,4000,5000].map(x=>`<button type="button" data-x="${x}" aria-pressed="${x===S.gaji}">${rm(x)}</button>`).join('');
-  $('glist').innerHTML=L.map(({k,t})=>`<button data-k="${k.id}" data-v="0"><img src="${kecil(k)}" alt="" loading="lazy" width="480" height="240"><b>${penuh(k)}</b><span>Serendah</span><strong>${rm(kira(k,0).mo)} <small>Sebulan</small></strong><em>${t?'Mampu Milik Hingga Varian '+esc(k.v[t].n):'Varian '+esc(k.v[0].n)}</em></button>`).join('')}
+  $('glist').innerHTML=L.map(({k,t})=>`<button data-k="${k.id}" data-v="0"><img src="${kecil(k)}" alt="" loading="lazy" width="480" height="240"><b>${penuh(k)}</b><span>Serendah</span><strong>${rm(kira(k,0).mo)} <small>Sebulan</small></strong><em>${t?'Sesuai Hingga Varian '+esc(k.v[t].n):'Varian '+esc(k.v[0].n)}</em></button>`).join('')}
 
 function pilih(id,opt={}){const k=K(id),baru=k.id!==S.id;S.id=k.id;if(baru||opt.reset){S.w=0;S.a=0;S.b=k.v.length-1;S.kv=0}if(opt.v!=null)S.kv=opt.v;
   paparHero();paparBeza();paparKira();pautan();if(!$('fModel').dataset.usik)$('fModel').value=penuh(k);if(!opt.dari3d&&show3d)show3d.pergi(k.id)}
@@ -168,5 +168,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230028').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230039').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }

@@ -203,3 +203,4 @@ footer{background:#0d0e11;padding-top:44px}footer img{width:min(230px,58vw);marg
 .tabbar a{gap:4px;padding:10px 0 9px;font-size:13.5px;font-weight:750;font-stretch:88%;line-height:1.1;color:#fff;border-radius:17px;white-space:nowrap}.tabbar svg{width:29px;height:29px;stroke-width:2}.tabbar a[aria-current]{box-shadow:0 4px 0 var(--emasbawah);transform:translateY(-2px)}.tabbar a[aria-current]:active{transform:scale(.94)}
 @media(max-width:1179px){footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
 .atas .cta{row-gap:18px}.pil small{white-space:nowrap;font-stretch:88%}
+#glist *{text-wrap:balance}
