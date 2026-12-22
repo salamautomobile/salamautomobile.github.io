@@ -141,13 +141,18 @@ $('lead').addEventListener('submit',async e=>{e.preventDefault();if($('fWebsite'
 
 /* ---------- Window: setiap bahagian satu paparan, bertukar serta-merta ---------- */
 const HAL=[...document.querySelectorAll('[data-hal]')],NAMA=HAL.map(h=>h.dataset.hal),LAMA={atas:'utama',beza:'perbezaan',borang:'kelayakan',tradein:'kelayakan'},tenang=matchMedia('(prefers-reduced-motion:reduce)');
-let kini='';
+let kini='';function naik(){$('naik').classList.toggle('ada',scrollY>innerHeight*1.1&&document.body.scrollHeight>innerHeight*3.4)}
 const tuju=()=>{const h=location.hash.slice(1),n=LAMA[h]||h;return NAMA.includes(n)?n:'utama'};
 function buka(n,fokus){kini=n;HAL.forEach(h=>h.hidden=h.dataset.hal!==n);document.body.dataset.kini=n;document.querySelectorAll('.links a,.tabbar a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  scrollTo({top:0,behavior:'instant'});document.querySelectorAll('[data-jalur]').forEach(j=>{const on=j.querySelector('[aria-pressed=true]');if(on&&j.clientWidth)j.scrollLeft=on.offsetLeft-j.offsetLeft-(j.clientWidth-on.offsetWidth)/2});if(fokus)$('isi').focus({preventScroll:true})}
+  scrollTo({top:0,behavior:'instant'});document.querySelectorAll('[data-jalur]').forEach(j=>{const on=j.querySelector('[aria-pressed=true]');if(on&&j.clientWidth)j.scrollLeft=on.offsetLeft-j.offsetLeft-(j.clientWidth-on.offsetWidth)/2});if(fokus)$('isi').focus({preventScroll:true});HAL.find(h=>!h.hidden).querySelectorAll('.sorok').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.remove('sorok')});naik()}
 function tukar(){const n=tuju();if(n===kini)return scrollTo({top:0,behavior:'smooth'});if(tenang.matches)return buka(n,true);
   buka(n,true);const h=HAL.find(h=>!h.hidden);h.classList.remove('masuk');void h.offsetWidth;h.classList.add('masuk')}
 addEventListener('hashchange',tukar);
+/* butang naik ke atas: muncul selepas lebih kurang satu skrin */
+$('naik').onclick=()=>{scrollTo({top:0,behavior:tenang.matches?'instant':'smooth'});$('isi').focus({preventScroll:true})};addEventListener('scroll',naik,{passive:true});
+/* muncul perlahan semasa skrol: sekali sahaja, dan tidak untuk bahagian yang sudah nampak semasa window dibuka */
+if(!tenang.matches&&'IntersectionObserver'in window){const io=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);if(!e.target.classList.contains('sorok'))return;e.target.classList.remove('sorok');e.target.classList.add('timbul')}),{rootMargin:'0px 0px -7% 0px'});
+  document.querySelectorAll('#jum,#tambah,.spekhead,#jad,#glist,.gh,#gal,.urus li,.urus aside,.pintu a').forEach(e=>{e.classList.add('sorok');io.observe(e)})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')==='#'+kini){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
 /* butang memandu: kereta meluncur dulu, kemudian window bertukar */
 document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b||!b.querySelector('.keta')||tenang.matches)return;const h=b.getAttribute('href')||'';b.classList.remove('pandu');void b.offsetWidth;b.classList.add('pandu');setTimeout(()=>b.classList.remove('pandu'),900);
@@ -175,5 +180,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230116').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230121').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }
