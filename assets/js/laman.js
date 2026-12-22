@@ -148,10 +148,10 @@ const tuju=()=>{const h=location.hash.slice(1),n=LAMA[h]||h;return NAMA.includes
 function buka(n,fokus){kini=n;HAL.forEach(h=>h.hidden=h.dataset.hal!==n);document.body.dataset.kini=n;document.querySelectorAll('.links a,.tabbar a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo({top:0,behavior:'instant'});document.querySelectorAll('[data-jalur]').forEach(j=>{const on=j.querySelector('[aria-pressed=true]');if(on&&j.clientWidth)j.scrollLeft=on.offsetLeft-j.offsetLeft-(j.clientWidth-on.offsetWidth)/2});if(fokus)$('isi').focus({preventScroll:true});HAL.find(h=>!h.hidden).querySelectorAll('.sorok').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.remove('sorok')});naik()}
 function tukar(){const n=tuju();if(n===kini)return scrollTo({top:0,behavior:'smooth'});if(tenang.matches)return buka(n,true);
-  buka(n,true);const j=$('kilas');j.classList.remove('lalu');void j.offsetWidth;j.classList.add('lalu');const h=HAL.find(h=>!h.hidden);h.classList.remove('masuk');void h.offsetWidth;h.classList.add('masuk')}
+  buka(n,true);const h=HAL.find(h=>!h.hidden);h.classList.remove('masuk');void h.offsetWidth;h.classList.add('masuk')}
 addEventListener('hashchange',tukar);
 /* tirai pembuka: sekali sahaja semasa website dibuka, kemudian dibuang daripada halaman */
-$('buka').addEventListener('animationend',e=>{if(e.target===$('buka'))e.target.remove()});$('kilas').addEventListener('animationend',()=>$('kilas').classList.remove('lalu'));
+$('buka').addEventListener('animationend',e=>{if(e.target===$('buka'))e.target.remove()});
 /* butang naik ke atas: muncul selepas lebih kurang satu skrin */
 $('naik').onclick=()=>{scrollTo({top:0,behavior:tenang.matches?'instant':'smooth'});$('isi').focus({preventScroll:true})};addEventListener('scroll',naik,{passive:true});
 /* muncul perlahan semasa skrol: sekali sahaja, dan tidak untuk bahagian yang sudah nampak semasa window dibuka */
@@ -184,5 +184,5 @@ function mula(){bina();$('fModel').innerHTML='<option value="">Pilih model</opti
 mula();buka(tuju());
 {let l=(location.search.match(/[?&]lang=(en|ms)\b/)||[])[1];if(!l)try{l=localStorage.getItem('salam_lang')}catch{}bahasa(l||'ms')}
 if(LIVE)fetch(API+'?action=config',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(j=>{if(j.ok&&j.config&&j.config.brands){CF=j.config;mula()}}).catch(()=>{});
-import('./pameran.js?v=202612230332').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
+import('./pameran.js?v=202612230336').then(m=>{show3d=m.mula({pentas:$('pentas'),kanvas:$('kanvas'),senarai:()=>KERETA.map(k=>({id:k.id,b:k.b,len:k.s.len,src:gbr(k,k.id===S.id?S.w:0),kecil:kecil(k,k.id===S.id?S.w:0),bayang:`assets/car/b-${k.w[0][2].slice(0,k.w[0][2].lastIndexOf(k.w[0][0].toLowerCase().replace(/ /g,'-'))-1)}.webp`})),mula:S.id,ubah:id=>pilih(id,{dari3d:true})})}).catch(e=>console.warn('3D tidak dimuatkan, guna gambar biasa.',e));
 }
